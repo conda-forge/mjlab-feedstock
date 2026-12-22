@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   name: mjlab
-  version: 1.6.1
+  version: "1.6.2"
   build_number: 0
 
 package:
@@ -11,7 +11,7 @@ package:
 
 source:
   url: https://github.com/mujocolab/mjlab/archive/refs/tags/v${{ version }}.zip
-  sha256: 4a74c47715cb6e336b7c703c7ae967b9f05a0ea05584b22051d7c393fbec25c1
+  sha256: ebbce8407cbef05c32eccc934273d7f99dc25161f213aff5569f0074c000b2c5
 
 build:
   number: ${{ build_number }}
@@ -33,14 +33,14 @@ requirements:
     - prettytable
     - tqdm
     - tyro >=1.0.1
-    - pytorch >=2.7.0
+    - pytorch >=2.7.0,<2.16
     - if: linux
       then:
         - __linux
         - torchrunx >=0.3.4
     - warp-lang >=1.14.0
-    - mujoco-warp >=3.11.0,<3.12.dev0
-    - mujoco >=3.11.0,<3.12.dev0
+    - mujoco-warp ~=3.11.0
+    - mujoco ~=3.11.0
     - trimesh >=4.8.3
     - scipy >=1.15
     - viser >=1.0.27
@@ -48,12 +48,11 @@ requirements:
     - mediapy >=1.2.7
     - numpy
     - imageio-ffmpeg
-    - ffmpeg >=6
     - tensordict
     - rsl-rl-lib ==5.4.2
     - tensorboard >=2.20.0
     - onnxscript >=0.5.4
-    - wandb >=0.22.3
+    - wandb >=0.22.3,<0.29
   run_constraints:
     - if: not linux
       then:
